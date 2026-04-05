@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Level 1-Apply your tricks to move to next door</title>
+        <style>
+            body{
+                margin:0;
+                height:100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(-45deg,#43cea2,#185a9d,#43cea2,#0f9b8e);
+                background-size: 400% 400%;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                animation: gradientBG 10s ease infinite;
+            }
+            @keyframes gradientBG{
+                0%{background-position: 0% 50%;}
+                50%{background-position: 100% 50%;}
+                100%{background-position: 0% 50%;}
+            }
+            .container{
+                text-align: center;
+                background: rgba(255,255,255,0.1);
+                padding: 40px;
+                border-radius: 15px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 8px 25px
+                rgba(0,0,0,0.2);
+                width: 400px;
+            }
+            h2{
+                color:#fff;
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+            .level{
+                font-weight: bold;
+                font-size: 40px;
+                color:#ffeb3b;
+            }
+            .riddle{
+                margin: 20px 0;
+                color:#ffffff;
+                font-size: 16px;
+                line-height: 1.6;
+            }
+            .highlight{
+                color: #ffd700;
+                font-weight: bold;
+            }
+            input{
+                padding: 12px;
+                width: 90%;
+                border-radius: 8px;
+                border: none;
+                outline: none;
+                font-weight: 16px;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+            button{
+                background: #ff9800;
+                color: white;
+                border:none;
+                padding: 10px 25px;
+                border-radius:8px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            button:hover{
+                background: #ff5722;
+                transform: scale(1.05);
+
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Level <span class="level">9</span></h2>
+            <p class="riddle">You are almost close
+                You can see me behind your hand through this object?
+                So can you answer this?
+            </p>
+            <input type="text" id="answer"
+            placeholder="Enter your answer">
+            <br>
+            <button onclick="checkAnswer()">Submit</button>
+        </div>
+        <script>
+            function checkAnswer(){
+                let ans=document.getElementById("answer").value.trim().toLowerCase();
+                if(ans=="torch"){
+                    window.location.href="q10.html";
+                } else {
+                    alert("❌ Wrong Answer!Try Again.");
+                }
+            }
+        </script>
+    </body>
+</html>
